@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b35">
+<title>Star - kiia | Mi espacio creativo</title>
+<style>
+:root{--bg:#0b1224;--panel:#121e38;--panel2:#19294a;--line:#2a4169;--text:#edf4ff;--muted:#a9bddb;--blue:#77b7ff;--gold:#f2d27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1a3158 0,#0b1224 48%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#20385f;color:var(--text);padding:10px 14px;border-radius:12px}button:hover{filter:brightness(1.15)}button.primary{background:linear-gradient(135deg,#347bc0,#6152a4);border:0}
+.wrap{max-width:1100px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.brand{font-weight:800;letter-spacing:.4px;font-size:20px}.brand span{color:var(--gold)}.profile{color:var(--muted);font-size:13px}
+.hero{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(120deg,#14294b,#273b68 60%,#29234f);position:relative;overflow:hidden}.hero:after{content:"✦  ·   ✧       ·  ✦";position:absolute;right:22px;top:18px;color:#d9e9ff66;font-size:24px;letter-spacing:10px}.eyebrow{color:#b9d9ff;text-transform:uppercase;letter-spacing:2px;font-size:11px}.hero h1{font-size:clamp(28px,5vw,42px);margin:9px 0}.hero p{color:#c6d8f1;max-width:620px;line-height:1.6}.tag{display:inline-block;border:1px solid #719bd0;border-radius:99px;padding:5px 10px;color:#dcecff;font-size:12px;margin:4px 5px 0 0}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:16px;margin-top:18px}.nav,.content,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px}.nav{padding:10px;height:max-content}.nav button{display:block;width:100%;text-align:left;background:transparent;border:0;margin:3px 0}.nav button.active{background:var(--panel2);color:var(--blue)}.content{padding:20px;min-height:420px}.content h2{margin:0 0 7px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}.card{padding:15px}.card h3{margin:7px 0}.symbol{font-size:24px;color:var(--blue)}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.field{width:100%;background:#0d1830;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);margin:6px 0 12px}.field:focus{outline:2px solid #5799dc}.item{padding:13px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#101b33}.item small{color:var(--muted)}.hidden{display:none}.footer{text-align:center;color:#91a9cc;font-size:12px;padding:22px}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.nav button{text-align:center;font-size:12px;padding:9px 4px}.content{padding:15px}.wrap{padding:13px}.hero{padding:20px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand">⭐ Star <span>- kiia</span></div><div class="profile">Li.lovees · Mi espacio creativo</div></header>
+<section class="hero"><div class="eyebrow">Tu universo creativo</div><h1>Bienvenida a tu espacio ⭐</h1><p>Organizá tus historias, personajes, ideas y universos en un solo lugar. Este es el comienzo de tu biblioteca creativa.</p><span class="tag">Tema azul estrellado</span><span class="tag">Espacio privado en este dispositivo</span></section>
+<div class="layout">
+<nav class="nav" aria-label="Navegación">
+<button class="active" data-page="inicio">🏠 Inicio</button><button data-page="proyectos">🌌 Proyectos</button><button data-page="historias">📖 Historias</button><button data-page="personajes">👥 Personajes</button><button data-page="archivos">📁 Archivos</button><button data-page="ajustes">⚙️ Ajustes</button>
+</nav>
+<main class="content" id="main"></main>
+</div>
+<div class="footer">Hecho para imaginar sin límites · ⭐ Star - kiia</div>
+</div>
+<script>
+const KEY='star-kiia-v1';
+let data=JSON.parse(localStorage.getItem(KEY)||'null')||{
+ stories:[{id:1,title:'Estás es mí historia',description:'Flex y su grupo de híbridos intentan escapar del laboratorio y encontrar una vida fuera de él.',status:'En desarrollo',privacy:'Privada',chapters:['Capítulo 1']}],
+ projects:[{title:'Universo de los Compas',description:'Proyecto para organizar historias conectadas.'}],
+ characters:['Flex','Mike','Acenix','Rius','Raptor'],files:[]
+};
+let page='inicio';
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+ const m=document.getElementById('main');
+ if(page==='inicio')m.innerHTML=`<h2>Tu biblioteca</h2><p class="muted">Todo lo que estás creando, reunido en un mismo lugar.</p><div class="grid"><div class="card"><div class="symbol">🌌</div><h3>${data.projects.length} proyectos</h3><small>Universos y colecciones</small></div><div class="card"><div class="symbol">📖</div><h3>${data.stories.length} historias</h3><small>Relatos en desarrollo</small></div><div class="card"><div class="symbol">👥</div><h3>${data.characters.length} personajes</h3><small>Fichas de personajes</small></div></div><div class="item"><b>Continuar trabajando</b><p>${esc(data.stories[0]?.title||'Todavía no hay historias')}</p><button class="primary" onclick="openStory(${data.stories[0]?.id||0})">Abrir historia</button></div>`;
+ if(page==='historias')m.innerHTML=`<div class="row"><div><h2>Mis historias</h2><p class="muted">Cada historia tiene su propio espacio.</p></div><button class="primary" onclick="newStory()">＋ Nueva historia</button></div>${data.stories.map(s=>`<div class="item"><div class="row"><b>${esc(s.title)}</b><small>${esc(s.status)} · ${esc(s.privacy)}</small></div><p class="muted">${esc(s.description)}</p><button onclick="openStory(${s.id})">Entrar</button></div>`).join('')}`;
+ if(page==='story')m.innerHTML=storyView();
+ if(page==='proyectos')m.innerHTML=`<div class="row"><div><h2>Proyectos</h2><p class="muted">Agrupá historias que comparten un universo.</p></div><button class="primary" onclick="newProject()">＋ Nuevo proyecto</button></div>${data.projects.map(p=>`<div class="item"><h3>${esc(p.title)}</h3><p class="muted">${esc(p.description)}</p></div>`).join('')}`;
+ if(page==='personajes')m.innerHTML=`<h2>Personajes</h2><p class="muted">Personajes registrados en tu espacio.</p>${data.characters.map(c=>`<div class="item">⭐ ${esc(c)} <small> · Ficha pendiente de completar</small></div>`).join('')}<button class="primary" onclick="newCharacter()">＋ Añadir personaje</button>`;
+ if(page==='archivos')m.innerHTML=`<h2>Archivos y referencias</h2><p class="muted">Guardá notas y enlaces de referencia en esta versión.</p><input id="fileName" class="field" placeholder="Nombre del recurso o enlace"><button class="primary" onclick="addFile()">Guardar recurso</button>${data.files.map(f=>`<div class="item">${esc(f)}</div>`).join('')}`;
+ if(page==='ajustes')m.innerHTML=`<h2>Configuración</h2><p class="muted">Perfil: Li.lovees · Mi espacio creativo ⭐</p><div class="item"><b>Privacidad inicial</b><p class="muted">Las historias nuevas se marcan como privadas en esta versión.</p></div><div class="item"><b>Guardado</b><p class="muted">Los datos se guardan en el almacenamiento local de este navegador. No se sincronizan entre dispositivos ni constituyen una copia de seguridad.</p></div><button onclick="exportData()">Exportar mis datos (.json)</button> <button onclick="if(confirm('¿Borrar todos los datos locales de Star - kiia?')){localStorage.removeItem(KEY);location.reload()}">Borrar datos locales</button>`;
+}
+function storyView(){let s=data.stories.find(x=>x.id===window.currentStory);if(!s)return '<h2>Historia no encontrada</h2>';return `<button onclick="page='historias';render()">← Volver a historias</button><h2 style="margin-top:15px">${esc(s.title)}</h2><p class="muted">${esc(s.description)}</p><span class="tag">${esc(s.privacy)}</span><span class="tag">${esc(s.status)}</span><h3>Capítulos</h3><button class="primary" onclick="addChapter(${s.id})">＋ Añadir capítulo</button>${s.chapters.map((c,i)=>`<div class="item"><b>${i+1}. ${esc(c)}</b><br><small>Borrador</small></div>`).join('')}<h3>Personajes relacionados</h3><p>${data.characters.map(esc).join(' · ')}</p>`}
+function openStory(id){window.currentStory=id;page='story';render()}
+function newStory(){let title=prompt('Nombre de la historia:');if(!title)return;let description=prompt('Descripción breve:')||'';data.stories.push({id:Date.now(),title,description,status:'Idea',privacy:'Privada',chapters:[]});save();render()}
+function addChapter(id){let c=prompt('Nombre del capítulo:');if(!c)return;data.stories.find(s=>s.id===id).chapters.push(c);save();render()}
+function newProject(){let title=prompt('Nombre del proyecto:');if(!title)return;data.projects.push({title,description:prompt('Descripción:')||''});save();render()}
+function newCharacter(){let c=prompt('Nombre del personaje:');if(!c)return;data.characters.push(c);save();render()}
+function addFile(){let f=document.getElementById('fileName').value.trim();if(!f)return;data.files.push(f);save();render()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='star-kiia-backup.json';a.click();URL.revokeObjectURL(a.href)}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{page=b.dataset.page;render()}));
+render();
+</script>
+</body></html>
